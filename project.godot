@@ -31,6 +31,13 @@ window/size/window_width_override=1920
 window/size/window_height_override=1080
 window/stretch/mode="canvas_items"
 
+[global_group]
+
+player=""
+hurtbox=""
+enemy=""
+hitbox=""
+
 [input]
 
 move_left={
@@ -81,6 +88,8 @@ use_sidearm={
 
 [layer_names]
 
+2d_render/layer_1="Main"
+2d_render/layer_2="Minimap"
 2d_physics/layer_1="World"
 2d_physics/layer_2="Player"
 2d_physics/layer_3="Enemies"

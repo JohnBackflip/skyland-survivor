@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://cklcqqeu2rlkj" path="res://ui/menu.tscn" id="14_2cqfq"]
 [ext_resource type="AudioStream" uid="uid://b5f58u4tlekj6" path="res://assets/audio/SwitchWithMeTheme.wav" id="14_w48qg"]
 [ext_resource type="AudioStream" uid="uid://b05im70ejydkv" path="res://assets/audio/wood_thud.mp3" id="15_vivmo"]
+[ext_resource type="Script" uid="uid://b0iv1cyu75056" path="res://ui/minimap.gd" id="16_074og"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5vw27"]
 texture = ExtResource("1_1bvp3")
@@ -77,12 +78,32 @@ texture = ExtResource("6_7mycd")
 texture_margin_left = 1.0
 texture_margin_right = 1.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_074og"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
 [node name="Main" type="Node2D" unique_id=1128206649]
+visibility_layer = 3
 script = ExtResource("1_lquwl")
 enemy_stats = ExtResource("2_efxa6")
 flying_enemy_stats = ExtResource("3_yaehf")
 
 [node name="Map" type="TileMapLayer" parent="." unique_id=1102946485]
+visibility_layer = 3
+z_index = -9
 tile_set = SubResource("TileSet_efxa6")
 
 [node name="PreviewLayer" type="TileMapLayer" parent="." unique_id=444014186]
@@ -263,6 +284,39 @@ text = "Return to Menu"
 [node name="Menu" parent="CanvasLayer/HUD" unique_id=88379194 instance=ExtResource("14_2cqfq")]
 visible = false
 layout_mode = 1
+
+[node name="MinimapContainer" type="PanelContainer" parent="CanvasLayer/HUD" unique_id=922307444]
+custom_minimum_size = Vector2(130, 130)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -151.0
+offset_top = 20.0
+offset_right = -21.0
+offset_bottom = 150.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_074og")
+
+[node name="Minimap" type="SubViewportContainer" parent="CanvasLayer/HUD/MinimapContainer" unique_id=2137902539]
+custom_minimum_size = Vector2(126, 126)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+stretch = true
+script = ExtResource("16_074og")
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/HUD/MinimapContainer/Minimap" unique_id=1791825058]
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+canvas_cull_mask = 4294967294
+size = Vector2i(126, 126)
+render_target_update_mode = 4
+
+[node name="MinimapCamera" type="Camera2D" parent="CanvasLayer/HUD/MinimapContainer/Minimap/SubViewport" unique_id=195309580]
+zoom = Vector2(0.2, 0.2)
+limit_left = 0
+limit_top = 0
 
 [node name="TimeLeftLabel" type="Label" parent="CanvasLayer" unique_id=60580060]
 anchors_preset = 5

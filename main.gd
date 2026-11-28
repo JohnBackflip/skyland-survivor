@@ -2,9 +2,13 @@ extends Node2D
 
 @export var map_width: int = 100
 @export var map_height: int = 100
+
 @export var enemy_stats: EnemyStats
 @export var flying_enemy_stats: FlyingEnemyStats
 #@export var difficulty_increase_limit: int = 5
+
+@onready var minimap: SubViewportContainer = $CanvasLayer/HUD/MinimapContainer/Minimap
+@onready var minimap_cam: Camera2D = $CanvasLayer/HUD/MinimapContainer/Minimap/SubViewport/MinimapCamera
 
 signal game_results(result: String)
 
@@ -285,9 +289,15 @@ func spawn_player() -> void:
 	update_health_ui()
 	player.health_changed.connect(update_health_ui)
 	player.player_died.connect(on_player_death)
+	
 	var cam = player.get_node("Camera2D") as Camera2D
 	cam.limit_right = map_width * 32
 	cam.limit_bottom = map_height * 32
+	
+	minimap.set_target(player)
+
+	minimap_cam.limit_right = map_width * 32
+	minimap_cam.limit_bottom = map_height * 32
 
 
 func update_health_ui() -> void:
