@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dtxwk12strknv"
-path="res://.godot/imported/treasurechest_icon.png-6c423982286fc90bffc98355b4f27ac7.ctex"
+uid="uid://bnc34f5qsk8b0"
+path="res://.godot/imported/crate.png-ba2d14909ba220e98839a44ad9e147df.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/treasurechest_icon.png"
-dest_files=["res://.godot/imported/treasurechest_icon.png-6c423982286fc90bffc98355b4f27ac7.ctex"]
+source_file="res://assets/interactables/crate.png"
+dest_files=["res://.godot/imported/crate.png-ba2d14909ba220e98839a44ad9e147df.ctex"]
 
 [params]
 

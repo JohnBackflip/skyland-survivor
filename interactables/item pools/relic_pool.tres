@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="ItemPool" format=3 uid="uid://chyx3l6io6tvp"]
+
+[ext_resource type="Script" uid="uid://bejj6un2tnpnd" path="res://interactables/item pools/item_pool.gd" id="1_m15nq"]
+
+[resource]
+script = ExtResource("1_m15nq")
+metadata/_custom_type_script = "uid://bejj6un2tnpnd"

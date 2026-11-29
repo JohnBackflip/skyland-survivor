@@ -16,7 +16,6 @@ func set_target(minimap_target) -> void:
 
 
 func _process(_delta: float) -> void:
-	print(target)
 	if not target:
 		return
 	

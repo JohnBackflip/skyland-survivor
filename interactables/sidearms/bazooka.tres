@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dl3mj8b202xfv" path="res://assets/Bazooka_50px.png" id="1_hknbj"]
 [ext_resource type="Resource" uid="uid://vfr22opxnqes" path="res://projectiles/missile.tres" id="2_go54c"]
-[ext_resource type="Script" uid="uid://bdnda3s1g5cop" path="res://sidearms/sidearm_data.gd" id="3_rx4wv"]
+[ext_resource type="Script" uid="uid://bdnda3s1g5cop" path="res://interactables/sidearms/sidearm_data.gd" id="3_rx4wv"]
 
 [resource]
 script = ExtResource("3_rx4wv")

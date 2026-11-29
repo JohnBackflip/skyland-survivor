@@ -1,6 +1,6 @@
 extends Node2D
 
-@export var powerup_pool: Array[PowerUp]
+@export var relic_pool: ItemPool
 
 @onready var popup: PanelContainer = $Popup
 @onready var effect_label: Label = $Effect/EffectLabel
@@ -20,10 +20,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func open_chest() -> void:
 	is_opened = true
-	var powerup = get_powerup()
+	var relic = get_relic()
 	var player = get_tree().get_first_node_in_group("player")
-	powerup.boost_stat(player)
-	display_effect(powerup)
+	#relic.boost_stat(player)
+	display_effect(relic)
 	
 	var sfx_player = AudioStreamPlayer2D.new()
 	sfx_player.stream = POWERUP_SFX
@@ -35,19 +35,19 @@ func open_chest() -> void:
 	queue_free()
 
 
-func display_effect(powerup: PowerUp) -> void:
-	if powerup.stat == powerup.Stat.HEALTH:
+func display_effect(relic: Relic) -> void:
+	if relic.stat == relic.Stat.HEALTH:
 		effect_label.text = "Health Boosted!"
-	elif powerup.stat == powerup.Stat.DAMAGE:
+	elif relic.stat == relic.Stat.DAMAGE:
 		effect_label.text = "Damage Boosted!"
-	elif powerup.stat == powerup.Stat.ATTACK_SPEED:
+	elif relic.stat == relic.Stat.ATTACK_SPEED:
 		effect_label.text = "Attack Speed Boosted!"
 	effect_label.show()
 
 
-func get_powerup() -> PowerUp:
-	var index = randi_range(0, powerup_pool.size() - 1)
-	return powerup_pool[index]
+func get_relic() -> Relic:
+	var index = randi_range(0, relic_pool.size() - 1)
+	return relic_pool.items[index]
 
 
 func _on_interaction_area_entered(area: Area2D) -> void:

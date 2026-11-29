@@ -9,13 +9,8 @@ const SIDEARM = preload("uid://cb7pw2beikcq")
 @onready var i_frame_timer: Timer = $IFrameTimer
 @onready var hurtbox: Area2D = $Hurtbox
 
+@export var stats: PlayerStats
 @export var equipped_sidearm: SidearmData
-
-var max_health := 200.0
-var current_health: = max_health
-var damage := 10.0
-var speed := 150.0
-var attack_speed := 1.0
 
 var can_attack: bool = true
 var can_use_sidearm: bool = true
@@ -30,7 +25,7 @@ var is_invincible: bool = false
 
 func _physics_process(_delta: float) -> void:
 	var direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	velocity = direction.normalized() * speed
+	velocity = direction.normalized() * stats.speed
 	if velocity.x > 0:
 		sprite_2d.flip_h = false
 	elif velocity.x < 0:
@@ -49,14 +44,15 @@ func attack() -> void:
 		return
 	var slash = SLASH_EFFECT.instantiate() as AnimatedSprite2D
 	attack_sound_player.play()
-	slash.damage = damage
+	var is_crit = stats.roll_crit()
+	slash.damage = stats.get_final_damage_dealt(is_crit)
 	var mouse_pos = get_global_mouse_position()
 	var direction = global_position.direction_to(mouse_pos)
 	slash.position = direction * 40.0
 	slash.rotation = direction.angle()
 	add_child(slash)
 	can_attack = false
-	attack_cooldown.start(1.0 / attack_speed)
+	attack_cooldown.start(1.0 / stats.attack_speed)
 
 
 func use_sidearm() -> void:
@@ -74,7 +70,7 @@ func use_sidearm() -> void:
 	
 	# Call sidearm usage
 	sidearm.sidearm_data = equipped_sidearm.duplicate()
-	sidearm.sidearm_data.damage = equipped_sidearm.damage + damage # Add player damage to sidearm
+	sidearm.sidearm_data.damage = equipped_sidearm.damage + stats.damage # Add player damage to sidearm
 	sidearm.use(equipped_sidearm.projectile_data, direction, get_global_mouse_position())
 	
 	can_use_sidearm = false
@@ -110,24 +106,27 @@ func take_damage(value: float, bypass_iframe: bool = false) -> void:
 	#$HealthRegenTimer.start()
 	if is_invincible and not bypass_iframe:
 		return
-	current_health -= value
-	current_health = clampf(current_health, 0.0, max_health)
+	stats.take_damage(value)
 	health_changed.emit()
 	start_invincibility()
 	var tween = create_tween()
 	tween.tween_property(sprite_2d, "self_modulate", Color(1,1,1), 0.3).from(Color(1,0,0))
-	if current_health <= 0:
+	if stats.current_health <= 0:
 		die()
 
 
 func start_invincibility() -> void:
 	is_invincible = true
-	i_frame_timer.start(1.0) # 1 second of safety
+	i_frame_timer.start(stats.invincibility_duration) 
 	
 	# Visual feedback: Make the player blink
-	var tween = create_tween().set_loops(4)
+	var tween = create_tween().set_loops()
 	tween.tween_property($Sprite2D, "modulate:a", 0.5, 0.1)
 	tween.tween_property($Sprite2D, "modulate:a", 1.0, 0.1)
+	await i_frame_timer.timeout
+	if tween and tween.is_valid():
+		tween.kill()
+	$Sprite2D.modulate.a = 1.0
 
 
 func _on_i_frame_timer_timeout() -> void:
@@ -145,10 +144,8 @@ func _on_attack_cooldown_timeout() -> void:
 
 
 func _on_health_regen_timer_timeout() -> void:
-	if current_health < max_health:
-		current_health += max_health * (5.0 / 100.0)
-		current_health = clampf(current_health, 0.0, max_health)
-		health_changed.emit()
+	stats.regenerate_health()
+	health_changed.emit()
 
 
 func _on_sidearm_cooldown_timeout() -> void:

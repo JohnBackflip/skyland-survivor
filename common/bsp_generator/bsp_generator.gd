@@ -18,6 +18,7 @@ var rooms: Array[BSPRoom] #Final rooms
 
 const CHEST = preload("uid://cobqg5sqyqmtr")
 const CRATE = preload("uid://bl8xdu6qx2h8y")
+const FOUNTAIN = preload("uid://c7vc1pdcroysg")
 
 
 func generate_map(width: int, height: int) -> void:
@@ -26,7 +27,7 @@ func generate_map(width: int, height: int) -> void:
 	shrink_rooms()
 	display_rooms()
 	set_boundary()
-	add_chests()
+	add_fountains()
 	
 
 func generate() -> void:
@@ -121,3 +122,13 @@ func add_chests() -> void:
 		grid_data[center] = "chest"
 		chest.position = chest_pos
 		get_parent().add_child(chest)
+		
+
+func add_fountains() -> void:
+	for bsp_room: BSPRoom in rooms:
+		var fountain = FOUNTAIN.instantiate()
+		var center = bsp_room.room_info.get_center()
+		var fountain_pos = tile_map.map_to_local(center)
+		grid_data[center] = "fountain"
+		fountain.position = fountain_pos
+		get_parent().add_child(fountain)

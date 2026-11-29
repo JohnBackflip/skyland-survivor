@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="SidearmData" format=3 uid="uid://d2ncxtr455501"]
 
-[ext_resource type="Script" uid="uid://bdnda3s1g5cop" path="res://sidearms/sidearm_data.gd" id="1_1b6uc"]
+[ext_resource type="Script" uid="uid://bdnda3s1g5cop" path="res://interactables/sidearms/sidearm_data.gd" id="1_1b6uc"]
 [ext_resource type="Texture2D" uid="uid://b5ocna0nm6mdb" path="res://assets/staff_legendary.png" id="1_38f3j"]
 [ext_resource type="Resource" uid="uid://dl6i8sj0q7aoj" path="res://projectiles/meteor.tres" id="2_ooc4l"]
 

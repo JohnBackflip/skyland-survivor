@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://c245dyrb0g7wr"]
+[gd_scene format=3 uid="uid://c245dyrb0g7wr"]
 
 [ext_resource type="Script" uid="uid://dmorlrxvswc7y" path="res://ui/damage_effect.gd" id="1_an5dd"]
 
-[node name="DamageEffect" type="Control"]
+[node name="DamageEffect" type="Control" unique_id=1406024860]
 top_level = true
 layout_mode = 3
 anchors_preset = 8
@@ -19,7 +19,7 @@ grow_vertical = 2
 pivot_offset = Vector2(15, 15)
 script = ExtResource("1_an5dd")
 
-[node name="DamageNumber" type="Label" parent="."]
+[node name="DamageNumber" type="Label" parent="." unique_id=547010153]
 z_index = 2
 layout_mode = 1
 anchors_preset = 8

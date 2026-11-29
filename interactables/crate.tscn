@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://oypkhgvt3jme" path="res://interactables/crate.gd" id="1_ma83t"]
 [ext_resource type="Resource" uid="uid://cja6fhun6div1" path="res://interactables/item pools/sidearm_pool.tres" id="2_pxf6j"]
-[ext_resource type="Texture2D" uid="uid://bnc34f5qsk8b0" path="res://assets/crate.png" id="3_esbb3"]
+[ext_resource type="Texture2D" uid="uid://bnc34f5qsk8b0" path="res://assets/interactables/crate.png" id="3_esbb3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4jpn1"]
 size = Vector2(15, 21)
