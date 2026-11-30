@@ -6,7 +6,7 @@ class_name PlayerStats
 @export var damage: float = 10.0
 @export var attack_speed: float = 1.0
 @export var speed: float = 150.0
-@export var crit_rate: int = 0
+@export var crit_rate: int = 50
 @export var crit_damage: float = 0.5
 
 var current_health: float = max_health

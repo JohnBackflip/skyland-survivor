@@ -22,6 +22,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 game_manager="*res://globals/game_manager.gd"
+DamageCalculator="*uid://d23fsc4g12ywo"
 
 [display]
 

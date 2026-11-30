@@ -356,7 +356,6 @@ stream = ExtResource("15_vivmo")
 volume_db = -5.0
 
 [node name="FlyingEnemySpawnTimer" type="Timer" parent="." unique_id=165462304]
-wait_time = 7.0
 autostart = true
 
 [connection signal="pressed" from="CanvasLayer/HUD/GameResults/HBoxContainer/RestartButton" to="CanvasLayer/HUD/GameResults" method="_on_restart_button_pressed"]

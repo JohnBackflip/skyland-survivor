@@ -43,9 +43,9 @@ func attack() -> void:
 	if not can_attack:
 		return
 	var slash = SLASH_EFFECT.instantiate() as AnimatedSprite2D
+	slash.target_hit.connect(deal_damage)
 	attack_sound_player.play()
-	var is_crit = stats.roll_crit()
-	slash.damage = stats.get_final_damage_dealt(is_crit)
+
 	var mouse_pos = get_global_mouse_position()
 	var direction = global_position.direction_to(mouse_pos)
 	slash.position = direction * 40.0
@@ -53,6 +53,13 @@ func attack() -> void:
 	add_child(slash)
 	can_attack = false
 	attack_cooldown.start(1.0 / stats.attack_speed)
+
+
+func deal_damage(target: Node) -> void:
+	var is_crit = DamageCalculator.roll_crit()
+	var damage = DamageCalculator.calculate_damage(is_crit)
+	if target.has_method("take_damage"):
+		target.take_damage(damage, is_crit)
 
 
 func use_sidearm() -> void:

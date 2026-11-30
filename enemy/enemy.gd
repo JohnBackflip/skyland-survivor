@@ -94,10 +94,11 @@ func increase_stats() -> void:
 	current_health = stats.max_health * hp_percentage
 
 
-func take_damage(value: float) -> void:
+func take_damage(value: float, is_crit: bool) -> void:
 	current_health -= value
 	var damage_effect = DAMAGE_EFFECT.instantiate()
 	damage_effect.value = round(value)
+	damage_effect.is_crit = is_crit
 	get_parent().add_child(damage_effect)
 	damage_effect.global_position = global_position
 	var tween = create_tween()
