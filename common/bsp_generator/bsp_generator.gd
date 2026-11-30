@@ -27,7 +27,8 @@ func generate_map(width: int, height: int) -> void:
 	shrink_rooms()
 	display_rooms()
 	set_boundary()
-	add_fountains()
+	add_interactables()
+	#add_fountains()
 	
 
 func generate() -> void:
@@ -114,21 +115,47 @@ func display_rooms() -> void:
 				grid_data[Vector2i(x,y)] = "island"
 
 
-func add_chests() -> void:
-	for bsp_room: BSPRoom in rooms:
-		var chest = CHEST.instantiate()
-		var center = bsp_room.room_info.get_center()
-		var chest_pos = tile_map.map_to_local(center)
-		grid_data[center] = "chest"
-		chest.position = chest_pos
-		get_parent().add_child(chest)
-		
+func add_interactables() -> void:
+	var empty_islands = rooms.duplicate()
+	var island_count = empty_islands.size()
+	var chest_count = island_count / 3
+	var crate_count = island_count / 5
+	
+	var ptr: int
+	for i in range(chest_count):
+		ptr = randi_range(0, empty_islands.size() - 1)
+		add_chest(empty_islands[ptr])
+		empty_islands.remove_at(ptr)
+	for i in range(crate_count):
+		ptr = randi_range(0, empty_islands.size() - 1)
+		add_crate(empty_islands[ptr])
+		empty_islands.remove_at(ptr)
+	for island in empty_islands:
+		add_fountain(island)
 
-func add_fountains() -> void:
-	for bsp_room: BSPRoom in rooms:
-		var fountain = FOUNTAIN.instantiate()
-		var center = bsp_room.room_info.get_center()
-		var fountain_pos = tile_map.map_to_local(center)
-		grid_data[center] = "fountain"
-		fountain.position = fountain_pos
-		get_parent().add_child(fountain)
+
+func add_chest(island: BSPRoom) -> void:
+	var chest = CHEST.instantiate()
+	var center = island.room_info.get_center()
+	var chest_pos = tile_map.map_to_local(center)
+	grid_data[center] = "chest"
+	chest.position = chest_pos
+	get_parent().add_child(chest)
+
+
+func add_crate(island: BSPRoom) -> void:
+	var crate = CRATE.instantiate()
+	var center = island.room_info.get_center()
+	var crate_pos = tile_map.map_to_local(center)
+	grid_data[center] = "crate"
+	crate.position = crate_pos
+	get_parent().add_child(crate)
+	
+
+func add_fountain(island: BSPRoom) -> void:
+	var fountain = FOUNTAIN.instantiate()
+	var center = island.room_info.get_center()
+	var fountain_pos = tile_map.map_to_local(center)
+	grid_data[center] = "fountain"
+	fountain.position = fountain_pos
+	get_parent().add_child(fountain)
