@@ -36,18 +36,24 @@ func use_fountain() -> void:
 	
 
 func display_effect(blessing: Blessing) -> void:
-	if blessing.stat == blessing.Stat.HEALTH:
-		effect_label.text = "Health Boosted!"
-	elif blessing.stat == blessing.Stat.DAMAGE:
-		effect_label.text = "Damage Boosted!"
-	elif blessing.stat == blessing.Stat.ATTACK_SPEED:
-		effect_label.text = "Attack Speed Boosted!"
+	effect_label.text = blessing.name + " Boosted!"
 	effect_label.show()
 	
 
 func get_blessing() -> Blessing:
-	var index = randi_range(0, blessing_pool.size() - 1)
-	return blessing_pool[index]
+	var total := 0.0
+	for blessing in blessing_pool:
+		total += blessing.weight
+
+	var roll := randf() * total
+	var running := 0.0
+
+	for i in range(blessing_pool.size()):
+		running += blessing_pool[i].weight
+		if roll < running:
+			var picked = blessing_pool[i]
+			return picked
+	return null
 	
 
 func _on_interaction_area_entered(area: Area2D) -> void:
