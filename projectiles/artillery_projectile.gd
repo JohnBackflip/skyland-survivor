@@ -19,7 +19,7 @@ func fire():
 	var indicator = WARNING_INDICATOR.instantiate()
 	indicator.global_position = target_position
 	get_tree().current_scene.add_child(indicator)
-	indicator.setup(projectile_data.effect_radius, attack_delay)
+	indicator.setup(projectile_data.effect_radius, attack_delay + 0.3)
 	await get_tree().create_timer(attack_delay).timeout
 	
 	# Animate projectile to the target spot
@@ -34,7 +34,7 @@ func fire():
 func trigger_hit_effect() -> void:
 	if projectile_data and projectile_data.is_aoe:
 		var hit_effect = projectile_data.hit_effect.instantiate()
-		hit_effect.damage = damage
+		hit_effect.damage = DamageCalculator.calculate_damage(false, damage)
 		hit_effect.effect_radius = projectile_data.effect_radius
 		hit_effect.global_position = target_position
 		get_tree().current_scene.add_child(hit_effect)

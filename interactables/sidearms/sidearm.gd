@@ -7,6 +7,7 @@ var sidearm_data: SidearmData
 
 
 func use(projectile_data: ProjectileData, direction: Vector2, location: Vector2) -> void:
+	print(sidearm_data.damage)
 	var projectile
 	match sidearm_data.attack_type:
 		sidearm_data.AttackType.DIRECT:

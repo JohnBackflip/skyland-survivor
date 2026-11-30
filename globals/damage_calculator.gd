@@ -10,10 +10,10 @@ func get_active_player() -> void:
 	player = object
 
 
-func calculate_damage(is_crit: bool) -> float:
+func calculate_damage(is_crit: bool, sidearm_damage: float = 0.0) -> float:
 	get_active_player()
 	var player_stats = player.stats
-	var damage = player_stats.damage
+	var damage = player_stats.damage + sidearm_damage
 	var crit_damage = player_stats.crit_damage
 	var damage_dealt_modifier = player_stats.damage_dealt_modifier
 	if is_crit:

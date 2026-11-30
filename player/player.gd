@@ -77,7 +77,6 @@ func use_sidearm() -> void:
 	
 	# Call sidearm usage
 	sidearm.sidearm_data = equipped_sidearm.duplicate()
-	sidearm.sidearm_data.damage = equipped_sidearm.damage + stats.damage # Add player damage to sidearm
 	sidearm.use(equipped_sidearm.projectile_data, direction, get_global_mouse_position())
 	
 	can_use_sidearm = false
