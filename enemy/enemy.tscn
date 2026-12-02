@@ -22,7 +22,6 @@ radius = 4.0
 [node name="Enemy" type="CharacterBody2D" unique_id=2092475741 groups=["enemy"]]
 visibility_layer = 3
 collision_layer = 4
-collision_mask = 3
 script = ExtResource("1_ofsxj")
 stats = ExtResource("2_p200p")
 

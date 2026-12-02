@@ -118,8 +118,8 @@ func display_rooms() -> void:
 func add_interactables() -> void:
 	var empty_islands = rooms.duplicate()
 	var island_count = empty_islands.size()
-	var chest_count = island_count / 3
-	var crate_count = island_count / 5
+	var chest_count := ceili(float(island_count) / 3.0)
+	var crate_count := ceili(float(island_count) / 5.0)
 	
 	var ptr: int
 	for i in range(chest_count):

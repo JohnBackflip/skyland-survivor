@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b77j60f1n73fi" path="res://interactables/chest.gd" id="1_4jpn1"]
 [ext_resource type="Texture2D" uid="uid://dtxwk12strknv" path="res://assets/interactables/treasurechest_icon.png" id="1_lqqk0"]
+[ext_resource type="Resource" uid="uid://chyx3l6io6tvp" path="res://interactables/item pools/relic_pool.tres" id="2_7a7mp"]
 [ext_resource type="Texture2D" uid="uid://biw4nh7wcppl6" path="res://assets/minimap icons/random-dice.png" id="4_7a7mp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4jpn1"]
@@ -15,6 +16,7 @@ height = 50.0
 visibility_layer = 3
 collision_mask = 0
 script = ExtResource("1_4jpn1")
+relic_pool = ExtResource("2_7a7mp")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1571665512]
 texture = ExtResource("1_lqqk0")

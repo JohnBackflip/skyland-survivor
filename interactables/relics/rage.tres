@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Relic" format=3 uid="uid://b3nd6mvkpc5hd"]
+
+[ext_resource type="Script" uid="uid://d07u44s1jfspd" path="res://interactables/relics/relic effects/relic_effect.gd" id="1_wpxrm"]
+[ext_resource type="Script" uid="uid://co1cl44166pru" path="res://interactables/relics/relic.gd" id="2_0a36y"]
+[ext_resource type="Script" uid="uid://bnsf3gsexr4g1" path="res://interactables/relics/relic effects/berserk.gd" id="2_nk6q5"]
+
+[sub_resource type="Resource" id="Resource_hg6s5"]
+script = ExtResource("2_nk6q5")
+metadata/_custom_type_script = "uid://bnsf3gsexr4g1"
+
+[resource]
+script = ExtResource("2_0a36y")
+name = "Rage"
+description = "You got nothing so you're angry now. Deal 25% more damage but also take 25% more damage."
+effects = Array[ExtResource("1_wpxrm")]([SubResource("Resource_hg6s5")])
+metadata/_custom_type_script = "uid://co1cl44166pru"

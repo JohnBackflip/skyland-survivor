@@ -1,7 +1,10 @@
 [gd_resource type="Resource" script_class="ItemPool" format=3 uid="uid://chyx3l6io6tvp"]
 
+[ext_resource type="Resource" uid="uid://gyuvs63hos68" path="res://interactables/relics/bandits_cloak.tres" id="1_08lxj"]
 [ext_resource type="Script" uid="uid://bejj6un2tnpnd" path="res://interactables/item pools/item_pool.gd" id="1_m15nq"]
+[ext_resource type="Resource" uid="uid://b3nd6mvkpc5hd" path="res://interactables/relics/rage.tres" id="2_74n1x"]
 
 [resource]
 script = ExtResource("1_m15nq")
+items = Array[Resource]([ExtResource("1_08lxj"), ExtResource("2_74n1x")])
 metadata/_custom_type_script = "uid://bejj6un2tnpnd"

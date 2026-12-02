@@ -11,26 +11,10 @@ class_name PlayerStats
 
 var current_health: float = max_health
 var invincibility_duration: float = 1.0
-var damage_dealt_modifier: float = 1.0
-var damage_received_modifier: float = 1.0
-
-
-func get_final_damage_dealt(crit: bool) -> float:
-	if crit:
-		return (damage * (1.0 + crit_damage)) * damage_dealt_modifier
-	else:
-		return damage * damage_dealt_modifier
-
-
-func roll_crit() -> bool:
-	if (randi_range(0, 100) <= crit_rate):
-		return true
-	else:
-		return false
 
 
 func take_damage(value) -> void:
-	current_health -= value
+	current_health -= value * CombatManager.damage_received_modifier
 	current_health = clampf(current_health, 0.0, max_health)
 
 

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Relic" format=3 uid="uid://gyuvs63hos68"]
+
+[ext_resource type="Script" uid="uid://d07u44s1jfspd" path="res://interactables/relics/relic effects/relic_effect.gd" id="1_7nqck"]
+[ext_resource type="Script" uid="uid://co1cl44166pru" path="res://interactables/relics/relic.gd" id="1_bdh15"]
+[ext_resource type="Script" uid="uid://bckqbtjc1hv6v" path="res://interactables/relics/relic effects/intangibility.gd" id="2_vpbfu"]
+[ext_resource type="Script" uid="uid://chjlo07avmh5g" path="res://interactables/relics/relic effects/longer_iframe.gd" id="3_0xm80"]
+
+[sub_resource type="Resource" id="Resource_boad6"]
+script = ExtResource("2_vpbfu")
+metadata/_custom_type_script = "uid://bckqbtjc1hv6v"
+
+[sub_resource type="Resource" id="Resource_rgyib"]
+script = ExtResource("3_0xm80")
+metadata/_custom_type_script = "uid://chjlo07avmh5g"
+
+[resource]
+script = ExtResource("1_bdh15")
+name = "Bandit's Cloak"
+effects = Array[ExtResource("1_7nqck")]([SubResource("Resource_boad6"), SubResource("Resource_rgyib")])
+metadata/_custom_type_script = "uid://co1cl44166pru"

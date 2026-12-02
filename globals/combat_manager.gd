@@ -2,6 +2,9 @@ extends Node
 
 var player
 
+var damage_dealt_modifier: float = 1.0
+var damage_received_modifier: float = 1.0
+
 
 func get_active_player() -> void:
 	if is_instance_valid(player) and player.is_inside_tree():
@@ -15,7 +18,6 @@ func calculate_damage(is_crit: bool, sidearm_damage: float = 0.0) -> float:
 	var player_stats = player.stats
 	var damage = player_stats.damage + sidearm_damage
 	var crit_damage = player_stats.crit_damage
-	var damage_dealt_modifier = player_stats.damage_dealt_modifier
 	if is_crit:
 		return (damage * (1.0 + crit_damage)) * damage_dealt_modifier
 	else:

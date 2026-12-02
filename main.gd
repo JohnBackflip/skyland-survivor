@@ -298,6 +298,8 @@ func spawn_player() -> void:
 
 	minimap_cam.limit_right = map_width * 32
 	minimap_cam.limit_bottom = map_height * 32
+	
+	RelicManager.player_ref = player
 
 
 func update_health_ui() -> void:

@@ -56,8 +56,8 @@ func attack() -> void:
 
 
 func deal_damage(target: Node) -> void:
-	var is_crit = DamageCalculator.roll_crit()
-	var damage = DamageCalculator.calculate_damage(is_crit)
+	var is_crit = CombatManager.roll_crit()
+	var damage = CombatManager.calculate_damage(is_crit)
 	if target.has_method("take_damage"):
 		target.take_damage(damage, is_crit)
 

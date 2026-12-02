@@ -21,9 +21,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func open_chest() -> void:
 	is_opened = true
 	var relic = get_relic()
-	var player = get_tree().get_first_node_in_group("player")
-	#relic.boost_stat(player)
 	display_effect(relic)
+	if relic:
+		RelicManager.add_relic(relic)
 	
 	var sfx_player = AudioStreamPlayer2D.new()
 	sfx_player.stream = POWERUP_SFX
@@ -36,18 +36,20 @@ func open_chest() -> void:
 
 
 func display_effect(relic: Relic) -> void:
-	if relic.stat == relic.Stat.HEALTH:
-		effect_label.text = "Health Boosted!"
-	elif relic.stat == relic.Stat.DAMAGE:
-		effect_label.text = "Damage Boosted!"
-	elif relic.stat == relic.Stat.ATTACK_SPEED:
-		effect_label.text = "Attack Speed Boosted!"
+	if relic:
+		effect_label.text = "Got " + relic.name
+	else:
+		effect_label.text = "Chest was empty..."
 	effect_label.show()
 
 
 func get_relic() -> Relic:
-	var index = randi_range(0, relic_pool.size() - 1)
-	return relic_pool.items[index]
+	if relic_pool.items.is_empty():
+		return
+	var index = randi_range(0, relic_pool.items.size() - 1)
+	var relic = relic_pool.items[index]
+	relic_pool.items.remove_at(index)
+	return relic
 
 
 func _on_interaction_area_entered(area: Area2D) -> void:
